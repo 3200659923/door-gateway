@@ -1,0 +1,24 @@
+# 构建产物
+*.o
+*.elf
+door_gateway
+door_gateway.ok
+
+# 备份
+*.bak
+app.bak/
+service.bak/
+hal.bak/
+
+# 运行期生成的数据
+logs/
+records.txt
+whitelist.txt
+admin.cfg
+
+# 生成的字库（8.4MB，用 gen_font.sh 重新生成）
+ui/zh_font.c
+gb2312.txt
+
+# 第三方库
+lvgl/

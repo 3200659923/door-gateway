@@ -1,0 +1,13 @@
+[Unit]
+Description=Simple time server for GEC6818 door gateway
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/wang/nfsshare/door_gateway
+ExecStart=/usr/bin/python3 /home/wang/nfsshare/door_gateway/timesrv.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

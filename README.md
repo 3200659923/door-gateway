@@ -44,7 +44,9 @@ STM32F407 从机（FreeRTOS）
 ## 目录结构
 
 ```
-app/main.c          LVGL 界面与业务流程（8 个屏幕、定时器、事件回调）
+app/main.c          主程序入口（单个编译单元）
+app/main.h          配色宏、样式工具、时间同步、全部事件回调
+app/main_screens.inc 8 个屏幕构建函数 + 定时器 + main()
 service/door_fsm.c  门锁状态机：关锁/开锁/告警、防尾随
 hal/hal_door.c      串口驱动：CRC16、帧收发、ACK 重试、门磁解析
 data/               白名单、开门记录链表、按天日志
@@ -52,6 +54,12 @@ comm/net_server.c   TCP 多客户端服务、Token 校验
 storage/admin.c     管理密码存储与校验
 include/            公共头文件
 ```
+
+> `app/main.c` 实际由 `main.h` + `main_screens.inc` 按顺序展开而成，等价于原来的单个 main.c。
+> 想恢复成单文件，执行：
+> ```bash
+> cat app/main.h app/main_screens.inc > app/main.c
+> ```
 
 ## 与从机的串口协议
 
